@@ -478,7 +478,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     `&bull; <strong>whoami</strong> &mdash; Display engineer profile &amp; status<br>` +
                     `&bull; <strong>skills</strong> &mdash; Inspect core technical routing &amp; security stack<br>` +
                     `&bull; <strong>certs</strong>  &mdash; List all 7 verified Cisco, MikroTik &amp; Fortinet credentials<br>` +
-                    `&bull; <strong>labs</strong>   &mdash; Jump to Featured Network Topologies<br>` +
                     `&bull; <strong>ping</strong>   &mdash; Test packet latency to valenputra14.my.id<br>` +
                     `&bull; <strong>clear</strong>  &mdash; Clear terminal buffer`
                 );
@@ -497,6 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 );
                 break;
             case 'certs':
+            case 'labs':
                 appendTerminalLine(
                     `<span class="text-emerald">Verified Credentials (7 Total):</span><br>` +
                     `1. CCNA: Introduction to Networks<br>` +
@@ -505,11 +505,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     `4. MikroTik MTCNA &amp; 5. MikroTik MTCRE<br>` +
                     `6. Fortinet Threat Landscape 3.0 &amp; 7. Fortinet Cybersecurity 3.0`
                 );
-                break;
-            case 'labs':
-                appendTerminalLine(`<span class="text-cyan">Navigating to #labs infrastructure section...</span>`);
-                const labsSec = document.getElementById('labs');
-                if (labsSec) labsSec.scrollIntoView({ behavior: 'smooth' });
+                const projSec = document.getElementById('projects');
+                if (projSec) projSec.scrollIntoView({ behavior: 'smooth' });
                 break;
             case 'ping':
                 appendTerminalLine(
@@ -557,8 +554,8 @@ document.addEventListener('DOMContentLoaded', () => {
             nav_contact: 'Contact',
             nav_hire: 'Hire Me',
             hero_status: 'Available for Network & Security Roles',
-            hero_title_1: 'Building High-Performance &',
-            hero_title_2: 'Secure Network Systems',
+            hero_title_1: 'Welcome to',
+            hero_title_2: 'My Portofolio',
             hero_desc: 'Hi, I\'m <strong class="text-white">Buana Valen Putrangga</strong>. A Network and Computer Systems Engineering specialist focused on scalable IT infrastructure, Cisco & MikroTik dynamic routing, and proactive cybersecurity architectures.',
             hero_btn_certs: 'Explore Credentials',
             hero_btn_labs: 'View Lab Topologies',
@@ -577,6 +574,13 @@ document.addEventListener('DOMContentLoaded', () => {
             about_kp3: 'Server & Linux Virtualization',
             about_kp4: 'Clean UI/UX & Technical Design',
             about_role: 'Network & Systems Engineer',
+            edu_title: 'Education',
+            exp_title: 'Experience',
+            edu_sub_1: 'Computer Network Engineering Technology',
+            edu_sub_2: 'Senior High School',
+            edu_sub_3: 'Junior High School',
+            edu_sub_4: 'Elementary School',
+            exp_sub_1: 'Admin',
             skills_badge: '// 02. TECHNICAL CAPABILITIES',
             skills_title: 'Core Competencies & Stack',
             skills_subtitle: 'A balanced fusion of low-level networking, defense security, and modern digital design.',
@@ -601,10 +605,10 @@ document.addEventListener('DOMContentLoaded', () => {
             lab_2_desc: 'Deployed a multi-zone pfSense security perimeter separating LAN, Guest, and DMZ servers. Integrated deep packet inspection, strict ACL firewall rules, and encrypted site-to-site VPN tunnels.',
             lab_3_title: 'ISP / RT-RW Net Bandwidth Management & Zabbix Server Monitoring',
             lab_3_desc: 'Engineered an end-to-end residential ISP architecture featuring MikroTik Hierarchical Token Bucket (HTB) Simple Queues, hotspot billing portal, and 24/7 SNMP health alerts via Zabbix on Linux VPS.',
-            certs_badge: '// 04. VERIFIED CREDENTIALS',
+            certs_badge: '// 03. VERIFIED CREDENTIALS',
             certs_title: 'Official Certifications',
             certs_subtitle: 'Globally accredited professional certifications earned in network infrastructure & cybersecurity.',
-            contact_badge: '// 05. GET IN TOUCH',
+            contact_badge: '// 04. GET IN TOUCH',
             contact_title: 'Let\'s Collaborate on Future Infrastructure',
             contact_subtitle: 'I am actively seeking internship opportunities, infrastructure engineering roles, or collaborative tech projects. Reach out and let\'s start a conversation.'
         },
@@ -616,8 +620,8 @@ document.addEventListener('DOMContentLoaded', () => {
             nav_contact: 'Kontak',
             nav_hire: 'Hubungi Saya',
             hero_status: 'Tersedia untuk Magang & Proyek Jaringan / Keamanan Siber',
-            hero_title_1: 'Membangun Infrastruktur &',
-            hero_title_2: 'Sistem Jaringan Berkeamanan Tinggi',
+            hero_title_1: 'Welcome to',
+            hero_title_2: 'My Portofolio',
             hero_desc: 'Halo, saya <strong class="text-white">Buana Valen Putrangga</strong>. Mahasiswa & Spesialis Teknik Rekayasa Komputer Jaringan yang berfokus pada infrastruktur IT berskala luas, perutean dinamis Cisco & MikroTik, serta arsitektur keamanan siber proaktif.',
             hero_btn_certs: 'Lihat Sertifikat',
             hero_btn_labs: 'Lihat Proyek Lab',
@@ -636,6 +640,13 @@ document.addEventListener('DOMContentLoaded', () => {
             about_kp3: 'Administrasi Server & Virtualisasi Linux',
             about_kp4: 'Desain UI/UX & Dokumentasi Topologi',
             about_role: 'Network & Systems Engineer',
+            edu_title: 'Education',
+            exp_title: 'Experience',
+            edu_sub_1: 'Teknologi Rekayasa Komputer Jaringan',
+            edu_sub_2: 'Sekolah Menengah Atas',
+            edu_sub_3: 'Sekolah Menengah Pertama',
+            edu_sub_4: 'Sekolah Dasar',
+            exp_sub_1: 'Admin',
             skills_badge: '// 02. KAPABILITAS TEKNIS',
             skills_title: 'Kompetensi Utama & Teknologi',
             skills_subtitle: 'Perpaduan keahlian konfigurasi jaringan tingkat lanjut, pertahanan siber, dan desain visual modern.',
@@ -660,10 +671,10 @@ document.addEventListener('DOMContentLoaded', () => {
             lab_2_desc: 'Membangun perimeter keamanan pfSense multi-zona yang memisahkan jaringan LAN, Guest, dan server DMZ. Dilengkapi inspeksi paket mendalam, aturan ACL ketat, serta terowongan VPN terenkripsi.',
             lab_3_title: 'Manajemen Bandwidth ISP / RT-RW Net & Monitoring Server Zabbix',
             lab_3_desc: 'Merancang arsitektur jaringan ISP RT-RW Net lengkap dengan manajemen bandwidth MikroTik HTB QoS, portal hotspot, serta pemantauan kesehatan perangkat 24/7 menggunakan Zabbix di Linux VPS.',
-            certs_badge: '// 04. KREDENSIAL TERSERTIFIKASI',
+            certs_badge: '// 03. KREDENSIAL TERSERTIFIKASI',
             certs_title: 'Sertifikasi Profesional Resmi',
             certs_subtitle: 'Sertifikasi berstandar industri global di bidang infrastruktur jaringan dan keamanan siber.',
-            contact_badge: '// 05. HUBUNGI SAYA',
+            contact_badge: '// 04. HUBUNGI SAYA',
             contact_title: 'Mari Berkolaborasi Membangun Infrastruktur Masa Depan',
             contact_subtitle: 'Saya terbuka untuk peluang magang (internship), posisi Network/Security Engineer, maupun kolaborasi proyek IT. Silakan hubungi saya kapan saja!'
         }
@@ -690,7 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --------------------------------------------------------------------------
-    // 7. Modern Three.js Ambient Constellation Network Background
+    // 7. Advanced Three.js Cosmic Constellation & Active Network Background
     // --------------------------------------------------------------------------
     const initThreeAmbientBackground = () => {
         const container = document.getElementById('full-3d-canvas');
@@ -705,47 +716,112 @@ document.addEventListener('DOMContentLoaded', () => {
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         container.appendChild(renderer.domElement);
 
-        // Particle nodes
-        const particleCount = window.innerWidth < 768 ? 60 : 120;
-        const geometry = new THREE.BufferGeometry();
-        const positions = new Float32Array(particleCount * 3);
-        const velocities = [];
+        // Circular soft-glow particle texture
+        const createParticleTexture = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+            gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            gradient.addColorStop(0.25, 'rgba(56, 189, 248, 0.9)');
+            gradient.addColorStop(0.65, 'rgba(99, 102, 241, 0.35)');
+            gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 64, 64);
+            return new THREE.CanvasTexture(canvas);
+        };
+        const particleTexture = createParticleTexture();
 
-        for (let i = 0; i < particleCount; i++) {
-            positions[i * 3] = (Math.random() - 0.5) * 16;
-            positions[i * 3 + 1] = (Math.random() - 0.5) * 16;
-            positions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+        // Layer 1: Distant Twinkling Stardust (Deep Space Ambience)
+        const starCount = window.innerWidth < 768 ? 90 : 180;
+        const starGeometry = new THREE.BufferGeometry();
+        const starPositions = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+            starPositions[i * 3] = (Math.random() - 0.5) * 36;
+            starPositions[i * 3 + 1] = (Math.random() - 0.5) * 36;
+            starPositions[i * 3 + 2] = (Math.random() - 0.5) * 24 - 5;
+        }
+        starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+        const starMaterial = new THREE.PointsMaterial({
+            size: 0.12,
+            map: particleTexture,
+            transparent: true,
+            opacity: 0.45,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+        const starMesh = new THREE.Points(starGeometry, starMaterial);
+        scene.add(starMesh);
 
-            velocities.push({
-                x: (Math.random() - 0.5) * 0.003,
-                y: (Math.random() - 0.5) * 0.003,
+        // Layer 2: Foreground Active Cyber Network Nodes
+        const nodeCount = window.innerWidth < 768 ? 55 : 105;
+        const nodeGeometry = new THREE.BufferGeometry();
+        const nodePositions = new Float32Array(nodeCount * 3);
+        const nodeVelocities = [];
+
+        for (let i = 0; i < nodeCount; i++) {
+            nodePositions[i * 3] = (Math.random() - 0.5) * 18;
+            nodePositions[i * 3 + 1] = (Math.random() - 0.5) * 18;
+            nodePositions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+
+            nodeVelocities.push({
+                x: (Math.random() - 0.5) * 0.0035,
+                y: (Math.random() - 0.5) * 0.0035,
                 z: (Math.random() - 0.5) * 0.002
             });
         }
-        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        nodeGeometry.setAttribute('position', new THREE.BufferAttribute(nodePositions, 3));
 
-        // Subtle electric cyan & indigo particles
-        const particleMaterial = new THREE.PointsMaterial({
-            size: 0.08,
-            color: 0x38bdf8,
+        const nodeMaterial = new THREE.PointsMaterial({
+            size: 0.22,
+            map: particleTexture,
             transparent: true,
-            opacity: 0.75,
-            blending: THREE.AdditiveBlending
+            opacity: 0.85,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
         });
-        const particlesMesh = new THREE.Points(geometry, particleMaterial);
-        scene.add(particlesMesh);
+        const nodeMesh = new THREE.Points(nodeGeometry, nodeMaterial);
+        scene.add(nodeMesh);
 
-        // Thin connecting lines group
+        // Connecting Fiber Optic Lines
         const linesMaterial = new THREE.LineBasicMaterial({
             color: 0x38bdf8,
             transparent: true,
-            opacity: 0.18,
+            opacity: 0.22,
             blending: THREE.AdditiveBlending
         });
         const linesGroup = new THREE.Group();
         scene.add(linesGroup);
 
-        // Mouse Parallax Interaction
+        // Data Packets (High-speed signal pulses on network lines)
+        const packetMaterial = new THREE.PointsMaterial({
+            size: 0.28,
+            map: particleTexture,
+            color: 0x38bdf8,
+            transparent: true,
+            opacity: 0.95,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+        const packetCount = 6;
+        const packetPositions = new Float32Array(packetCount * 3);
+        const packetGeometry = new THREE.BufferGeometry();
+        packetGeometry.setAttribute('position', new THREE.BufferAttribute(packetPositions, 3));
+        const packetMesh = new THREE.Points(packetGeometry, packetMaterial);
+        scene.add(packetMesh);
+
+        const packets = [];
+        for (let k = 0; k < packetCount; k++) {
+            packets.push({
+                from: Math.floor(Math.random() * nodeCount),
+                to: Math.floor(Math.random() * nodeCount),
+                progress: Math.random(),
+                speed: 0.01 + Math.random() * 0.015
+            });
+        }
+
+        // Mouse Parallax & Elastic Damping
         let mouseX = 0, mouseY = 0;
         let targetX = 0, targetY = 0;
 
@@ -755,28 +831,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
 
         // Animation Loop
-        const maxDistance = 2.6;
+        const maxDistance = 2.85;
         let frame = 0;
 
         const animate = () => {
             requestAnimationFrame(animate);
             frame++;
 
-            // Update particle positions gently
-            const pos = geometry.attributes.position.array;
-            for (let i = 0; i < particleCount; i++) {
-                pos[i * 3] += velocities[i].x;
-                pos[i * 3 + 1] += velocities[i].y;
-                pos[i * 3 + 2] += velocities[i].z;
+            // Update foreground nodes
+            const pos = nodeGeometry.attributes.position.array;
+            for (let i = 0; i < nodeCount; i++) {
+                pos[i * 3] += nodeVelocities[i].x;
+                pos[i * 3 + 1] += nodeVelocities[i].y;
+                pos[i * 3 + 2] += nodeVelocities[i].z;
 
-                // Bounce at boundaries
-                if (Math.abs(pos[i * 3]) > 8) velocities[i].x *= -1;
-                if (Math.abs(pos[i * 3 + 1]) > 8) velocities[i].y *= -1;
-                if (Math.abs(pos[i * 3 + 2]) > 4) velocities[i].z *= -1;
+                if (Math.abs(pos[i * 3]) > 9) nodeVelocities[i].x *= -1;
+                if (Math.abs(pos[i * 3 + 1]) > 9) nodeVelocities[i].y *= -1;
+                if (Math.abs(pos[i * 3 + 2]) > 4.5) nodeVelocities[i].z *= -1;
             }
-            geometry.attributes.position.needsUpdate = true;
+            nodeGeometry.attributes.position.needsUpdate = true;
 
-            // Reconstruct connecting lines every 2 frames for optimal performance
+            // Rotate background starfield very gently
+            starMesh.rotation.y += 0.0003;
+            starMesh.rotation.x += 0.00015;
+
+            // Connect neighboring nodes with lines (every 2 frames for silky 60fps)
             if (frame % 2 === 0) {
                 while (linesGroup.children.length > 0) {
                     const obj = linesGroup.children[0];
@@ -785,8 +864,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 const linePositions = [];
-                for (let i = 0; i < particleCount; i++) {
-                    for (let j = i + 1; j < particleCount; j++) {
+                for (let i = 0; i < nodeCount; i++) {
+                    for (let j = i + 1; j < nodeCount; j++) {
                         const dx = pos[i * 3] - pos[j * 3];
                         const dy = pos[i * 3 + 1] - pos[j * 3 + 1];
                         const dz = pos[i * 3 + 2] - pos[j * 3 + 2];
@@ -809,18 +888,36 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            // Smooth parallax camera movement
-            targetX += (mouseX * 0.8 - targetX) * 0.05;
-            targetY += (-mouseY * 0.8 - targetY) * 0.05;
-            scene.rotation.y = targetX * 0.3;
-            scene.rotation.x = targetY * 0.3;
+            // Animate Data Packets traveling along network connections
+            const pPos = packetGeometry.attributes.position.array;
+            packets.forEach((p, idx) => {
+                p.progress += p.speed;
+                if (p.progress >= 1) {
+                    p.progress = 0;
+                    p.from = p.to;
+                    p.to = Math.floor(Math.random() * nodeCount);
+                }
+                const fX = pos[p.from * 3], fY = pos[p.from * 3 + 1], fZ = pos[p.from * 3 + 2];
+                const tX = pos[p.to * 3], tY = pos[p.to * 3 + 1], tZ = pos[p.to * 3 + 2];
+
+                pPos[idx * 3] = fX + (tX - fX) * p.progress;
+                pPos[idx * 3 + 1] = fY + (tY - fY) * p.progress;
+                pPos[idx * 3 + 2] = fZ + (tZ - fZ) * p.progress;
+            });
+            packetGeometry.attributes.position.needsUpdate = true;
+
+            // Smooth parallax camera response
+            targetX += (mouseX * 0.9 - targetX) * 0.05;
+            targetY += (-mouseY * 0.9 - targetY) * 0.05;
+            scene.rotation.y = targetX * 0.35;
+            scene.rotation.x = targetY * 0.35;
 
             renderer.render(scene, camera);
         };
 
         animate();
 
-        // Resize handler
+        // Responsive resize
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
@@ -828,6 +925,190 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     };
 
-    // Initialize 3D scene smoothly
-    setTimeout(initThreeAmbientBackground, 300);
+    // --------------------------------------------------------------------------
+    // 8. Cosmic Shooting Stars (Meteors) Generator
+    // --------------------------------------------------------------------------
+    const initShootingStars = () => {
+        const container = document.getElementById('shootingStarsContainer');
+        if (!container) return;
+
+        const spawnStar = () => {
+            const star = document.createElement('div');
+            star.className = 'shooting-star';
+
+            const startX = Math.random() * window.innerWidth * 0.75 + window.innerWidth * 0.25;
+            const startY = Math.random() * (window.innerHeight * 0.4);
+            const length = 90 + Math.random() * 110;
+
+            star.style.left = `${startX}px`;
+            star.style.top = `${startY}px`;
+            star.style.width = `${length}px`;
+
+            container.appendChild(star);
+
+            setTimeout(() => {
+                star.remove();
+            }, 2300);
+        };
+
+        const scheduleNext = () => {
+            const delay = 3800 + Math.random() * 4500;
+            setTimeout(() => {
+                spawnStar();
+                scheduleNext();
+            }, delay);
+        };
+
+        setTimeout(spawnStar, 1000);
+        scheduleNext();
+    };
+
+    // --------------------------------------------------------------------------
+    // 9. Interactive Card Spotlight Light Follower
+    // --------------------------------------------------------------------------
+    const initCardSpotlights = () => {
+        const selector = '.spotlight-card, .edu-card, .project-card, .tech-card, .skill-card, .cert-card, .about-glass-panel, .cyber-terminal-card';
+        const cards = document.querySelectorAll(selector);
+
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            }, { passive: true });
+        });
+    };
+
+    // --------------------------------------------------------------------------
+    // 10. Interactive 3D Tilt on Profile Card
+    // --------------------------------------------------------------------------
+    const initProfileTilt = () => {
+        const profileCard = document.querySelector('.profile-card');
+        if (!profileCard) return;
+
+        profileCard.addEventListener('mousemove', (e) => {
+            const rect = profileCard.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            const tiltX = (y / (rect.height / 2)) * -7;
+            const tiltY = (x / (rect.width / 2)) * 7;
+            profileCard.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.02)`;
+        }, { passive: true });
+
+        profileCard.addEventListener('mouseleave', () => {
+            profileCard.style.transform = '';
+        });
+    };
+
+    // Initialize enhanced visual effects
+    setTimeout(initThreeAmbientBackground, 250);
+    setTimeout(initShootingStars, 600);
+    setTimeout(initCardSpotlights, 400);
+    setTimeout(initProfileTilt, 500);
+
+    // --------------------------------------------------------------------------
+    // 6e. Portfolio Tabs (Projects & Tech Stack) & Project Details Modal
+    // --------------------------------------------------------------------------
+    const tabBtnProjects = document.getElementById('tabBtnProjects');
+    const tabBtnTechStack = document.getElementById('tabBtnTechStack');
+    const tabPaneProjects = document.getElementById('tabPaneProjects');
+    const tabPaneTechStack = document.getElementById('tabPaneTechStack');
+
+    if (tabBtnProjects && tabBtnTechStack && tabPaneProjects && tabPaneTechStack) {
+        tabBtnProjects.addEventListener('click', () => {
+            tabBtnProjects.classList.add('active');
+            tabBtnTechStack.classList.remove('active');
+            tabPaneProjects.style.display = 'block';
+            tabPaneTechStack.style.display = 'none';
+        });
+
+        tabBtnTechStack.addEventListener('click', () => {
+            tabBtnTechStack.classList.add('active');
+            tabBtnProjects.classList.remove('active');
+            tabPaneTechStack.style.display = 'block';
+            tabPaneProjects.style.display = 'none';
+        });
+    }
+
+    const projectsData = {
+        netjonggol: {
+            title: 'NetJonggol',
+            category: '&lt;/&gt; Network &amp; ISP Platform',
+            img: 'project-netjonggol.png',
+            desc: 'NetJonggol adalah platform digital penyedia layanan internet broadband fiber optik tanpa FUP berkecepatan tinggi di kawasan Jonggol dan sekitarnya. Terintegrasi dengan katalog paket internet rumah dan bisnis, formulir pendaftaran pelanggan baru, sistem pengecekan jangkauan area fiber optik, dan integrasi manajemen routerboard MikroTik.',
+            tech: ['MikroTik RouterOS', 'Linux Server', 'HTML5', 'CSS3', 'JavaScript', 'Networking & QoS', 'PHP']
+        },
+        qurbanpro: {
+            title: 'QurbanPro',
+            category: '&lt;/&gt; Web SaaS Application',
+            img: 'project-qurbanpro.jpg',
+            desc: 'QurbanPro adalah aplikasi SaaS manajemen kepanitiaan Idul Adha terpadu. Memfasilitasi panitia dalam pendataan mudhohi, pengelompokan sohibul qurban (sapi & kambing), penentuan kuota penerima mustahiq, validasi kupon digital berbasis QR Code saat antrean distribusi daging, hingga laporan neraca keuangan jamaah secara transparan dan real-time.',
+            tech: ['React', 'JavaScript', 'Tailwind CSS', 'Supabase', 'QR Code Engine', 'Vite', 'Vercel']
+        },
+        aroma: {
+            title: 'Aroma Coffee Roasters',
+            category: '&lt;/&gt; E-Commerce &amp; Specialty Roastery',
+            img: 'project-aroma.jpg',
+            desc: 'Aroma Coffee Roasters adalah platform e-commerce artisan roastery kopi single-origin pilihan nusantara dan mancanegara dengan skor cupping 85+. Platform dilengkapi fitur kuis cerdas rekomendasi profil rasa seduh (fruity, chocolatey, nutty), panduan rasio ekstraksi seduh manual interaktif (V60, French Press, Aeropress), serta pemesanan fresh-roasted batch mingguan.',
+            tech: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Figma UI/UX', 'Firebase', 'State Management']
+        }
+    };
+
+    const projectModal = document.getElementById('projectDetailsModal');
+    const projectModalBackdrop = document.getElementById('projectModalBackdrop');
+    const projectModalCloseBtn = document.getElementById('projectModalCloseBtn');
+    const modalProjectTitle = document.getElementById('modalProjectTitle');
+    const modalProjectCategory = document.getElementById('modalProjectCategory');
+    const modalProjectImg = document.getElementById('modalProjectImg');
+    const modalProjectFullDesc = document.getElementById('modalProjectFullDesc');
+    const modalProjectTechTags = document.getElementById('modalProjectTechTags');
+
+    function openProjectModal(projectId) {
+        const p = projectsData[projectId];
+        if (!p || !projectModal) return;
+
+        if (modalProjectTitle) modalProjectTitle.textContent = p.title;
+        if (modalProjectCategory) modalProjectCategory.innerHTML = p.category;
+        if (modalProjectImg) {
+            modalProjectImg.src = p.img;
+            modalProjectImg.alt = p.title;
+        }
+        if (modalProjectFullDesc) modalProjectFullDesc.textContent = p.desc;
+        if (modalProjectTechTags) {
+            modalProjectTechTags.innerHTML = p.tech.map(t => `<span class="modal-tech-tag">${t}</span>`).join('');
+        }
+
+        projectModal.classList.add('show');
+        projectModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+        if (!projectModal) return;
+        projectModal.classList.remove('show');
+        projectModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.project-details-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const projId = btn.getAttribute('data-project');
+            openProjectModal(projId);
+        });
+    });
+
+    if (projectModalCloseBtn) {
+        projectModalCloseBtn.addEventListener('click', closeProjectModal);
+    }
+    if (projectModalBackdrop) {
+        projectModalBackdrop.addEventListener('click', closeProjectModal);
+    }
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && projectModal && projectModal.classList.contains('show')) {
+            closeProjectModal();
+        }
+    });
 });
